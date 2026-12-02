@@ -1,0 +1,19 @@
+{
+  "_comment": "App settings of the production Function App. Secrets are Key Vault references; <vault-name> is a placeholder. On Flex Consumption, leave DEPLOYMENT_STORAGE_CONNECTION_STRING as a plain setting: func publish does not resolve Key Vault references on it.",
+  "AzureWebJobsStorage": "@Microsoft.KeyVault(SecretUri=https://<vault-name>.vault.azure.net/secrets/armazenamento-conexao/)",
+  "SQL_CONNECTION_STRING": "@Microsoft.KeyVault(SecretUri=https://<vault-name>.vault.azure.net/secrets/sql-connection-string/)",
+  "ADMIN_USUARIO": "<panel-user>",
+  "ADMIN_SENHA_HASH": "@Microsoft.KeyVault(SecretUri=https://<vault-name>.vault.azure.net/secrets/admin-password-hash/)",
+  "AUTH_SEGREDO": "@Microsoft.KeyVault(SecretUri=https://<vault-name>.vault.azure.net/secrets/auth-secret/)",
+  "ARMAZENAMENTO_CONEXAO": "@Microsoft.KeyVault(SecretUri=https://<vault-name>.vault.azure.net/secrets/armazenamento-conexao/)",
+  "ARMAZENAMENTO_CONTAINER": "documentos",
+  "WHATSAPP_PROVEDOR": "ycloud",
+  "YCLOUD_API_KEY": "@Microsoft.KeyVault(SecretUri=https://<vault-name>.vault.azure.net/secrets/ycloud-api-key/)",
+  "YCLOUD_NUMERO_REMETENTE": "<sender-number-in-E.164>",
+  "YCLOUD_WEBHOOK_SEGREDO": "@Microsoft.KeyVault(SecretUri=https://<vault-name>.vault.azure.net/secrets/ycloud-webhook-segredo/)",
+  "DIAS_ANTES_BOLETO": "3",
+  "DIAS_ANTES_REAJUSTE": "60",
+  "JANELA_REAJUSTE": "1",
+  "DIAS_ANTES_RENOVACAO": "30",
+  "DIAS_AVALIACAO_GOOGLE": "4"
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2018-05-01/subscriptionDeploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "clientSlug": { "value": "<client-slug>" },
+    "location": { "value": "brazilsouth" },
+    "staticWebAppLocation": { "value": "eastus2" },
+    "environmentName": { "value": "prod" },
+    "monthlyBudget": { "value": 60 }
+  }
+}

@@ -1,0 +1,18 @@
+# secrets and local state: never commit
+.env
+.env.*
+local.settings.json
+*.pem
+*.pfx
+*.key
+parameters.*.json
+!main.parameters.example.json
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+.DS_Store
+Thumbs.db
+# build output
+infra/*.json
+!infra/main.parameters.example.json

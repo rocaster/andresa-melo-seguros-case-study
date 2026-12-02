@@ -1,0 +1,17 @@
+{
+  "globalHeaders": {
+    "X-Content-Type-Options": "nosniff"
+  },
+  "routes": [
+    {
+      "route": "/",
+      "redirect": "/web/index.html",
+      "statusCode": 302
+    }
+  ],
+  "mimeTypes": {
+    ".json": "application/json",
+    ".svg": "image/svg+xml",
+    ".ico": "image/x-icon"
+  }
+}

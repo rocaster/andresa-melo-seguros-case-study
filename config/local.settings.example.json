@@ -1,0 +1,30 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "python",
+    "AzureWebJobsFeatureFlags": "EnableWorkerIndexing",
+
+    "SQL_CONNECTION_STRING": "sqlite:///./data/app.db",
+
+    "ADMIN_USUARIO": "<panel-user>",
+    "ADMIN_SENHA_HASH": "<pbkdf2-hash-generated-locally>",
+    "AUTH_SEGREDO": "<long-random-string>",
+
+    "WHATSAPP_PROVEDOR": "ycloud",
+    "YCLOUD_API_KEY": "",
+    "YCLOUD_NUMERO_REMETENTE": "",
+    "YCLOUD_WEBHOOK_SEGREDO": "<local-webhook-secret>",
+    "LINK_AVALIACAO_GOOGLE": "",
+
+    "DIAS_ANTES_BOLETO": "3",
+    "DIAS_ANTES_REAJUSTE": "60",
+    "JANELA_REAJUSTE": "1",
+    "DIAS_ANTES_RENOVACAO": "30",
+    "DIAS_AVALIACAO_GOOGLE": "4",
+
+    "ARMAZENAMENTO_CONEXAO": "",
+    "ARMAZENAMENTO_CONTAINER": "documentos",
+    "ARMAZENAMENTO_PASTA_LOCAL": "./data/documentos"
+  }
+}
