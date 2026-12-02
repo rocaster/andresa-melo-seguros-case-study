@@ -1,0 +1,39 @@
+# Static Web Apps deploy for the management panel (plain HTML/CSS/JS, no build step).
+# The deployment token is a repository secret created when the Static Web App is linked to GitHub.
+name: Deploy panel
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    types: [ opened, synchronize, reopened, closed ]
+    branches: [ main ]
+
+jobs:
+  build_and_deploy:
+    if: github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.action != 'closed')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upload to Static Web App
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          action: "upload"
+          # Repo root on purpose: pages in web/ load the logo from ../assets, so both folders must be published.
+          # The staticwebapp.config.json at the root redirects / to /web/index.html (302).
+          app_location: "/"
+          api_location: ""
+          output_location: ""
+          # No Oryx build: there is nothing to build, and Oryx fails on a package.json without a "build" script.
+          skip_app_build: true
+
+  close_pull_request:
+    if: github.event_name == 'pull_request' && github.event.action == 'closed'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: "close"
